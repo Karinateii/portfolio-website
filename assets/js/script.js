@@ -512,3 +512,52 @@ document.addEventListener('DOMContentLoaded', () => {
         expYearsElement.textContent = expYears + '+';
     }
 });
+
+// ================================
+// EVAL TERMINAL (hero)
+// ================================
+(function () {
+    const el = document.getElementById('eval-terminal');
+    if (!el) return;
+
+    const lines = [
+        ['t-cmd', '$ run-eval --task fix-checkout --agent coding-agent'],
+        ['t-ok', '  ✓ 14 hidden tests passed'],
+        ['t-bad', '  ✗ 2 failed: test_discount_rounding'],
+        ['t-cmd', '$ check-tests --against prompt'],
+        ['t-bad', '  ✗ test needs class "PriceCalc", prompt never names it'],
+        ['t-ok', '  ✓ every other name is in the prompt'],
+        ['t-note', '  # a correct fix could still fail, so the task is at fault'],
+        ['t-verdict', '  verdict: narrow tests | severity: high | confidence: high']
+    ];
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    if (reduce) {
+        el.innerHTML = lines.map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('\n');
+        return;
+    }
+
+    let li = 0, ci = 0, done = '';
+    function tick() {
+        if (li >= lines.length) {
+            el.innerHTML = done + '<span class="terminal-cursor"></span>';
+            setTimeout(() => { li = 0; ci = 0; done = ''; tick(); }, 6000);
+            return;
+        }
+        const [cls, text] = lines[li];
+        const isCmd = cls === 't-cmd';
+        ci = isCmd ? ci + 1 : text.length;
+        const partial = `<span class="${cls}">${esc(text.slice(0, ci))}</span>`;
+        el.innerHTML = done + partial + '<span class="terminal-cursor"></span>';
+        if (ci >= text.length) {
+            done += partial + '\n';
+            li++; ci = 0;
+            setTimeout(tick, isCmd ? 400 : 350);
+        } else {
+            setTimeout(tick, 35);
+        }
+    }
+    tick();
+})();

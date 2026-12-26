@@ -1732,3 +1732,104 @@ button {
 [data-aos="fade-left"].aos-animate {
     transform: translateX(0);
 }
+
+
+/* ================================
+   Experience
+================================ */
+.exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.exp-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+}
+
+.exp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.exp-head h3 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.exp-dates {
+    color: var(--primary-light);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.exp-org {
+    color: var(--text-muted);
+    margin: 0.25rem 0 0.75rem;
+}
+
+.exp-item ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.exp-item li + li {
+    margin-top: 0.4rem;
+}
+
+/* ================================
+   Skill tags
+================================ */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skill-tag {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+/* ================================
+   Eval terminal
+================================ */
+.terminal-body pre {
+    min-height: 300px;
+    white-space: pre-wrap;
+}
+
+.terminal-body .t-cmd { color: var(--text-primary); }
+.terminal-body .t-ok { color: #4ade80; }
+.terminal-body .t-bad { color: #f87171; }
+.terminal-body .t-note { color: var(--text-muted); }
+.terminal-body .t-verdict { color: var(--primary-light); font-weight: 600; }
+
+.terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--primary-light);
+    vertical-align: text-bottom;
+    animation: termBlink 1s steps(1) infinite;
+}
+
+@keyframes termBlink {
+    50% { opacity: 0; }
+}
